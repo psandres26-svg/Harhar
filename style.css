@@ -1,0 +1,170 @@
+:root {
+    --bg-color: #ffebee;
+    --env-main: #f48fb1;
+    --env-dark: #f06292;
+    --env-flap: #ec407a;
+    /* Updated Paper Color */
+    --paper-beige: #f5f5dc; 
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-color);
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.envelope-wrapper {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: var(--env-main);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* 1. The Flap (Top) */
+.flap {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--env-flap);
+    clip-path: polygon(0 0, 100% 0, 50% 50%);
+    z-index: 5;
+    transition: transform 0.6s ease;
+    transform-origin: top;
+}
+
+/* 2. Side Folds (Left & Right) - This blocks the paper "leaking" */
+.side-folds {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--env-main);
+    clip-path: polygon(0 0, 50% 50%, 0 100%, 100% 100%, 50% 50%, 100% 0);
+    z-index: 4;
+}
+
+/* 3. Bottom Fold */
+.bottom-fold {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--env-dark);
+    clip-path: polygon(0 100%, 50% 50%, 100% 100%);
+    z-index: 4;
+}
+
+/* 4. Small paper preview inside */
+.letter-preview {
+    position: absolute;
+    top: 10%;
+    left: 5%;
+    width: 90%;
+    height: 80%;
+    background: var(--paper-beige); /* Changed to beige */
+    z-index: 2;
+    transition: transform 0.6s ease;
+}
+
+/* Open State for Envelope */
+.envelope-wrapper.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1; /* Move behind when open */
+}
+
+/* --- FULL PAGE TRANSITION --- */
+.letter-page {
+    position: fixed;
+    top: -100%; 
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--paper-beige); /* Changed to beige */
+    z-index: 10;
+    transition: top 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 50px;
+    box-sizing: border-box;
+    overflow-y: auto;
+    /* Optional: adds a subtle paper texture feel */
+    background-image: linear-gradient(rgba(0,0,0,0.02) 1px, transparent 1px);
+    background-size: 100% 2em;
+}
+
+.letter-page.active {
+    top: 0; /* Slide down to fill screen */
+}
+
+.content {
+    max-width: 600px;
+    text-align: center;
+}
+
+.photo-grid img {
+    width: 100%;
+    max-width: 300px;
+    margin: 10px;
+    border-radius: 10px;
+}
+
+.photo-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.photo-container {
+    text-align: center;
+    width: 200px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff; /* Keep the inner frame white or match beige */
+    padding-bottom: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.zoom-pic {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease; /* Smooth zoom */
+    cursor: pointer;
+}
+
+/* Zoom on Hover */
+.zoom-pic:hover {
+    transform: scale(1.2);
+}
+
+.photo-container p {
+    font-size: 12px;
+    color: #666;
+    margin-top: 8px;
+}
+
+.close-btn {
+    padding: 10px 20px;
+    background: var(--env-flap);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
